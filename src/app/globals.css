@@ -1,0 +1,325 @@
+/* ===== CELESTIAL EDITORIAL — DESIGN SYSTEM ===== */
+/* Based on DESIGN.md: "The Celestial Editorial" */
+
+/* ── Google Fonts Import ── */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ── CSS Custom Properties ── */
+:root {
+  /* Core Colors */
+  --primary: #732993;
+  --primary-container: #8e44ad;
+  --primary-fixed: #f8d8ff;
+  --primary-fixed-dim: #e8c5f0;
+  --on-primary: #ffffff;
+
+  /* Surface Hierarchy (The "Vellum" Layers) */
+  --surface: #fbf9f8;
+  --surface-container-low: #f5f3f3;
+  --surface-container-lowest: #ffffff;
+  --surface-container-high: #edeae8;
+  --surface-container-highest: #e4e0de;
+  --surface-variant: rgba(251, 249, 248, 0.6);
+
+  /* Neutral & Accent */
+  --secondary: #695c4d;
+  --gold-accent: #c9a84c;
+  --text-dark: #2d2d2d;
+  --text-muted: #6b6b6b;
+
+  /* Ghost Borders & Outlines */
+  --outline-variant: rgba(115, 41, 147, 0.15);
+  --outline-variant-focus: rgba(115, 41, 147, 0.2);
+
+  /* Ambient Shadows (primary-tinted, never flat grey) */
+  --shadow-ambient: 0 20px 40px rgba(115, 41, 147, 0.06);
+  --shadow-soft: 0 8px 24px rgba(115, 41, 147, 0.04);
+
+  /* Typography */
+  --font-display: 'Noto Serif', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+
+  /* Spacing (editorial rhythm) */
+  --section-padding: clamp(4rem, 8vw, 7rem);
+  --container-width: 1200px;
+  --container-padding: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Global Reset ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background-color: var(--surface);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Typography Scale ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.headline-lg {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.headline-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.title-lg {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.body-md {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.label-sm {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* ── Container ── */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+/* ── Section Spacing ── */
+.section {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(115, 41, 147, 0.3);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: var(--surface-container-highest);
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-smooth);
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background: var(--primary-fixed);
+  transform: translateY(-1px);
+}
+
+.btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  background: transparent;
+  color: var(--primary);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  transition: all 0.3s var(--ease-smooth);
+}
+
+.btn-tertiary::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--primary);
+  transition: width 0.3s var(--ease-smooth);
+}
+
+.btn-tertiary:hover::after {
+  width: 100%;
+}
+
+/* ── Inputs (DESIGN.MD: Minimalist, ghost borders) ── */
+.input-field {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--text-dark);
+  background: var(--surface-container-high);
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s var(--ease-smooth);
+}
+
+.input-field::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.input-field:focus {
+  background: var(--primary-fixed-dim);
+  border-color: var(--outline-variant-focus);
+}
+
+textarea.input-field {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ── Links ── */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Images ── */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Italic emphasis for display text ── */
+.text-italic {
+  font-style: italic;
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-gold {
+  color: var(--gold-accent);
+}
+
+/* ── Glassmorphism utility ── */
+.glass {
+  background: var(--surface-variant);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ── React Toastify Overrides (Celestial Editorial Theme) ── */
+:root {
+  --toastify-color-success: var(--primary);
+  --toastify-icon-color-success: var(--gold-accent);
+  --toastify-font-family: var(--font-body);
+}
+
+.Toastify__toast {
+  border-radius: 16px;
+  background: var(--surface-container-lowest);
+  color: var(--text-dark);
+  box-shadow: var(--shadow-ambient);
+  border: 1px solid var(--outline-variant);
+  font-family: var(--font-body);
+}
+
+.Toastify__toast--success {
+  border-left: 4px solid var(--primary);
+}
+
+.Toastify__toast-body {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.Toastify__progress-bar--success {
+  background: var(--gold-accent);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .display-lg {
+    font-size: clamp(2rem, 7vw, 2.75rem);
+  }
+  .headline-lg {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+}

@@ -1,0 +1,54 @@
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.phoneGroupContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.inputHint {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding-left: 0.5rem;
+}
+
+.inputHint svg {
+  color: #25D366;
+}
+
+.phoneGroup {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.countryCode {
+  flex-shrink: 0;
+  width: 95px;
+  padding: 0.75rem 0.5rem;
+  background: var(--surface-container-high);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.countryCode:focus {
+  outline: none;
+  background: var(--primary-fixed-dim);
+  border-color: var(--outline-variant);
+}
+
+.phoneGroup input {
+  flex-grow: 1;
+}

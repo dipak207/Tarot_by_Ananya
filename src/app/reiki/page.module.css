@@ -1,0 +1,256 @@
+/* ═══════ REIKI PAGE STYLES ═══════ */
+
+/* ── Hero ── */
+.hero {
+  padding-top: 8rem;
+  padding-bottom: 4rem;
+  background: linear-gradient(135deg, var(--primary-fixed) 0%, #f0d4f7 40%, var(--surface) 100%);
+  overflow: hidden;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.heroImage {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.heroImage img {
+  border-radius: 24px;
+  object-fit: cover;
+  box-shadow: var(--shadow-ambient);
+}
+
+/* ── Ancient Art ── */
+.ancientArt {
+  background: var(--surface);
+}
+
+.ancientArtInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.ancientArtText {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Holistic Alchemy ── */
+.alchemy {
+  background: var(--surface-container-low);
+}
+
+.sectionTitle {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.sectionSubtitle {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.alchemyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.alchemyCard {
+  background: var(--surface-container-lowest);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+  align-items: center;
+  transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+}
+
+.alchemyCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-ambient);
+}
+
+.alchemyIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--primary-fixed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+
+/* ── Atmosphere of Stillness ── */
+.atmosphere {
+  background: var(--surface);
+}
+
+.atmosphereInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  background: linear-gradient(135deg, #2d2d2d 0%, #3d3040 100%);
+  border-radius: 28px;
+  padding: 3.5rem;
+  color: white;
+}
+
+.atmosphereInner h2 {
+  color: white;
+}
+
+.atmosphereLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.atmosphereDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detailItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.atmosphereRight {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.expectCard {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 340px;
+}
+
+.expectCard h3 {
+  color: white;
+}
+
+.expectCard p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.expectPrice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 1rem;
+}
+
+.priceLabel {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.priceValue {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* ── Testimonial ── */
+.testimonialSection {
+  background: var(--surface-container-low);
+}
+
+.quoteMarks {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--primary-fixed);
+  line-height: 1;
+  margin-bottom: -1rem;
+}
+
+.testimonialQuote {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.7;
+  color: var(--text-dark);
+  margin-bottom: 2rem;
+}
+
+.testimonialAuthor {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.authorAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-fixed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+
+.testimonialAuthor strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .heroInner,
+  .ancientArtInner,
+  .atmosphereInner {
+    grid-template-columns: 1fr;
+  }
+
+  .heroImage {
+    order: -1;
+  }
+
+  .atmosphereInner {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .alchemyGrid {
+    grid-template-columns: 1fr;
+  }
+}

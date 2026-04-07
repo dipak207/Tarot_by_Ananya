@@ -1,0 +1,283 @@
+/* ═══════ TAROT PAGE STYLES ═══════ */
+
+/* ── Hero ── */
+.hero {
+  padding-top: 8rem;
+  padding-bottom: 4rem;
+  background: linear-gradient(135deg, #f8d8ff 0%, #f0d4f7 40%, var(--surface) 100%);
+  overflow: hidden;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.heroCtas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.heroImage {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.heroImage img {
+  border-radius: 24px;
+  object-fit: cover;
+  box-shadow: var(--shadow-ambient);
+}
+
+/* ── Quote ── */
+.quote {
+  background: var(--surface);
+}
+
+.quoteText {
+  color: var(--text-dark);
+}
+
+.quoteIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-fixed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  margin: 1.5rem auto 0;
+}
+
+/* ── Three Pillars ── */
+.pillars {
+  background: var(--surface-container-low);
+}
+
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.pillarCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pillarIcon {
+  color: var(--primary);
+}
+
+/* ── Reading Packages ── */
+.packages {
+  background: var(--surface);
+}
+
+.sectionTitle {
+  text-align: center;
+  margin-top: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.packagesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.packageCard {
+  background: var(--surface-container-lowest);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.packageCard:hover {
+  transform: translateY(-4px);
+}
+
+.packageCard.featured {
+  background: linear-gradient(160deg, var(--primary), var(--primary-container));
+  color: white;
+  grid-row: span 2;
+  padding: 3rem 2rem;
+}
+
+.packageCard.featured h3 {
+  color: white;
+}
+
+.packageSubtitle {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.featured .packageSubtitle {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.packagePrice {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.featured .packagePrice {
+  color: white;
+  font-size: 2.5rem;
+}
+
+.featuredBadge {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.35rem 0.75rem;
+  border-radius: 100px;
+  display: inline-block;
+  width: fit-content;
+  color: white;
+}
+
+.featureList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0.5rem 0;
+}
+
+/* ── How We Work Together ── */
+.process {
+  background: var(--surface-container-low);
+}
+
+.processInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.processImage img {
+  border-radius: 24px;
+  object-fit: cover;
+  width: 100%;
+  box-shadow: var(--shadow-ambient);
+}
+
+.processContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.processSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 0.5rem;
+}
+
+.processStep {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.stepNumber {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-fixed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepTitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
+}
+
+/* ── CTA Banner ── */
+.ctaBanner {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+}
+
+.ctaLinks {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .heroInner,
+  .processInner {
+    grid-template-columns: 1fr;
+  }
+
+  .heroImage {
+    order: -1;
+  }
+
+  .processImage {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .pillarsGrid,
+  .packagesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .packageCard.featured {
+    grid-row: auto;
+  }
+
+  .ctaLinks {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+}

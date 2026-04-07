@@ -1,0 +1,150 @@
+.header {
+  position: fixed;
+  top: 1.5rem;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none; /* Let clicks pass through to content behind the gap */
+}
+
+.inner {
+  pointer-events: auto; /* Re-enable clicks for the actual pill */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  background: rgba(251, 249, 248, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 0.6rem 2.5rem;
+  border-radius: 100px;
+  border: 1px solid var(--outline-variant);
+  box-shadow: 0 10px 30px rgba(115, 41, 147, 0.08);
+  transition: all 0.4s var(--ease-smooth);
+  width: 90%;
+  max-width: 1200px;
+}
+
+.header.scrolled .inner {
+  background: rgba(251, 249, 248, 0.9);
+  padding: 0.5rem 2rem;
+  box-shadow: 0 15px 40px rgba(115, 41, 147, 0.12);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.logo:hover {
+  color: var(--primary);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navLink {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.navLink:hover,
+.navLink.active {
+  color: var(--primary);
+}
+
+.navLink.active {
+  position: relative;
+}
+
+.navLink.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 1px;
+}
+
+.cta {
+  font-size: 0.8125rem;
+  padding: 0.65rem 1.5rem;
+}
+
+.ctaMobile {
+  display: none;
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-dark);
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+/* ── Mobile ── */
+@media (max-width: 900px) {
+  .header {
+    top: 1rem;
+  }
+
+  .inner {
+    width: 95%;
+    padding: 0.6rem 1.5rem;
+    gap: 1rem;
+  }
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    max-width: 320px;
+    height: 100dvh;
+    background: var(--surface);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 5rem 2rem 2rem;
+    gap: 1.5rem;
+    transition: right 0.4s var(--ease-smooth);
+    box-shadow: -10px 0 40px rgba(115, 41, 147, 0.08);
+  }
+
+  .nav.open {
+    right: 0;
+  }
+
+  .navLink {
+    font-size: 0.95rem;
+  }
+
+  .cta {
+    display: none;
+  }
+
+  .ctaMobile {
+    display: inline-flex;
+    margin-top: 1rem;
+  }
+
+  .burger {
+    display: block;
+  }
+}
